@@ -33,4 +33,18 @@ public class OrderService {
 
         return response;
     }
+
+    public List<OrderResponseDTO> listOrders(){
+
+        return repository.stream()
+                .map(order -> {
+                    OrderResponseDTO dto = new OrderResponseDTO();
+                    dto.setId(order.getId());
+                    dto.setDescription(order.getDescription());
+                    dto.setAmount(order.getAmount());
+                    dto.setStatus(order.getOrderStatus());
+                    return dto;
+                })
+                .toList();
+    }
 }
