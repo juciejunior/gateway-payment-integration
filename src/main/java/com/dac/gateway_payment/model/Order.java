@@ -16,7 +16,7 @@ public class Order {
     private String id = UUID.randomUUID().toString();
     private String description;
     private BigDecimal amount;
-
     private OrderStatus orderStatus;
+    private String paymentUrl;
 
 }

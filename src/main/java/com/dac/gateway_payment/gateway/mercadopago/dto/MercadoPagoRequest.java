@@ -1,5 +1,6 @@
 package com.dac.gateway_payment.gateway.mercadopago.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,6 +21,8 @@ public class MercadoPagoRequest {
     public static class ItemDTO {
         private String title;
         private Integer quantity;
+
+        @JsonProperty("unit_price")
         private BigDecimal unitPrice;
     }
 }

@@ -15,5 +15,5 @@ public class OrderResponseDTO {
     private String description;
     private OrderStatus status;
     private BigDecimal amount;
-
+    private String paymentUrl;
 }

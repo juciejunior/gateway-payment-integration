@@ -22,7 +22,7 @@ public class MercadoPagoGateway implements PaymentGateway {
     private String accessToken;
 
     public MercadoPagoGateway() {
-        this.restClient = RestClient.builder().baseUrl("https://api.mercadopago.com/v1").build();
+        this.restClient = RestClient.builder().baseUrl("https://api.mercadopago.com").build();
     }
 
     @Override
