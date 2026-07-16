@@ -6,6 +6,7 @@ import com.dac.gateway_payment.gateway.PaymentGateway;
 import com.dac.gateway_payment.gateway.dto.GatewayPaymentResponse;
 import com.dac.gateway_payment.model.Order;
 import com.dac.gateway_payment.model.OrderStatus;
+import com.dac.gateway_payment.repository.OrderRepository;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,8 +20,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 @RequiredArgsConstructor
 public class OrderService {
 
-    private final List<Order> repository = new CopyOnWriteArrayList<>();
-
+    private final OrderRepository orderRepository;
     private final PaymentGateway paymentGateway;
 
     public OrderResponseDTO createOrder(OrderRequestDTO request){
@@ -30,27 +30,26 @@ public class OrderService {
         newOrder.setOrderStatus(OrderStatus.PENDING);
 
         GatewayPaymentResponse gatewayResponse = paymentGateway.createPayment(newOrder);
-
         newOrder.setPaymentUrl(gatewayResponse.getPaymentUrl());
 
-        repository.add(newOrder);
+        Order savedOrder = orderRepository.save(newOrder);
 
         OrderResponseDTO response = new OrderResponseDTO();
-        response.setId(newOrder.getId());
-        response.setDescription(newOrder.getDescription());
-        response.setAmount(newOrder.getAmount());
-        response.setStatus(newOrder.getOrderStatus());
-        response.setPaymentUrl(newOrder.getPaymentUrl());
+        response.setId(savedOrder.getId().toString());
+        response.setDescription(savedOrder.getDescription());
+        response.setAmount(savedOrder.getAmount());
+        response.setStatus(savedOrder.getOrderStatus());
+        response.setPaymentUrl(savedOrder.getPaymentUrl());
 
         return response;
     }
 
     public List<OrderResponseDTO> listOrders(){
 
-        return repository.stream()
+        return orderRepository.findAll().stream()
                 .map(order -> {
                     OrderResponseDTO dto = new OrderResponseDTO();
-                    dto.setId(order.getId());
+                    dto.setId(order.getId().toString());
                     dto.setDescription(order.getDescription());
                     dto.setAmount(order.getAmount());
                     dto.setStatus(order.getOrderStatus());
