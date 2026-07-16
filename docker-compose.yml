@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: dac-postgres
+    environment:
+      POSTGRES_DB: gateway_payment_db
+      POSTGRES_USER: dac_user
+      POSTGRES_PASSWORD: dac_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: dac-api
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/gateway_payment_db
+      - DB_USER=dac_user
+      - DB_PASSWORD=dac_password
+      - MERCADOPAGO_API_TOKEN=${MERCADOPAGO_API_TOKEN}
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
