@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/orders")
@@ -30,5 +31,11 @@ public class OrderController {
     public ResponseEntity<List<OrderResponseDTO>> listOrders (){
 
         return ResponseEntity.ok(orderService.listOrders());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<OrderResponseDTO> getOrderStatus (@PathVariable UUID id){
+
+        return ResponseEntity.ok(orderService.getOrderStatus(id));
     }
 }

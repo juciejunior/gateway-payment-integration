@@ -15,6 +15,9 @@ public class MercadoPagoRequest {
 
     private List<ItemDTO> items;
 
+    @JsonProperty("external_reference")
+    private String externalReference;
+
     @Data
     @NoArgsConstructor
     @AllArgsConstructor
