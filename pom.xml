@@ -11,20 +11,28 @@
 	<groupId>com.dac</groupId>
 	<artifactId>gateway-payment</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
+	<name>gateway-payment</name>
+	<description>API de integração com gateway de pagamento (Mercado Pago)</description>
+	<url>https://github.com/juciejunior/gateway-payment-integration</url>
 	<licenses>
 		<license/>
 	</licenses>
 	<developers>
-		<developer/>
+		<developer>
+			<name>Juciê Avelino</name>
+		</developer>
+		<developer>
+			<name>Pedro Henrique</name>
+		</developer>
+		<developer>
+			<name>Maria Alyce Barreto</name>
+		</developer>
 	</developers>
 	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
+		<connection>scm:git:https://github.com/juciejunior/gateway-payment-integration.git</connection>
+		<developerConnection>scm:git:https://github.com/juciejunior/gateway-payment-integration.git</developerConnection>
+		<tag>main</tag>
+		<url>https://github.com/juciejunior/gateway-payment-integration</url>
 	</scm>
     <properties>
         <java.version>21</java.version>
